@@ -1,0 +1,8 @@
+../Core/Src/motor.c:34:6:Motor_Init	8	static
+../Core/Src/motor.c:42:6:Motor_Left	16	static
+../Core/Src/motor.c:62:6:Motor_Right	16	static
+../Core/Src/motor.c:82:6:Motor_Stop	8	static
+../Core/Src/motor.c:87:6:reset_motor_controller	4	static
+../Core/Src/motor.c:95:7:position_controller	24	static
+../Core/Src/motor.c:105:7:angle_controller	40	static
+../Core/Src/motor.c:115:6:update_motor_controllers	40	static

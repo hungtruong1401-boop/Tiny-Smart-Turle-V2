@@ -1,0 +1,6 @@
+../Core/Src/sensor.c:39:13:emitter_on	5
+../Core/Src/sensor.c:60:13:emitter_off	5
+../Core/Src/sensor.c:81:14:sm_emitter_adc	6
+../Core/Src/sensor.c:120:6:Get_Sensor_Value	3
+../Core/Src/sensor.c:141:7:update_wall_sensor	9
+../Core/Src/sensor.c:173:6:HAL_TIM_PeriodElapsedCallback	2

@@ -10,11 +10,11 @@
 #define SL_Sensor 3 //CH4
 #define FL_Sensor 4 //CH5
 #define STEERING_ADJUST_LIMIT 20
-#define LEFT_THRESHOLD  800 //Nguong nhan biet tuong
-#define FRONT_THRESHOLD 1000 //Nguong nhan biet tuong
-#define RIGHT_THRESHOLD 800 //Nguong nhan biet tuong
-#define RIGHT_OK        3500//RIGHT MAX (nguong mong muon de di giua tuong)
-#define LEFT_OK         3500//LEFT MAX
+#define LEFT_THRESHOLD   8//guong nhan biet tuong
+#define FRONT_THRESHOLD 12 //Nguong nhan biet tuong
+#define RIGHT_THRESHOLD 4.5f //Nguong nhan biet tuong
+#define RIGHT_OK        13.5f//GHT MAX (nguong mong muon de di giua tuong)
+#define LEFT_OK         15//LEFT MAX
 
 extern ADC_HandleTypeDef hadc1;
 extern TIM_HandleTypeDef htim1;
@@ -132,33 +132,44 @@ void Get_Sensor_Value(void)
 		}
 	}
 	
-	FR = sensor_diff[0];
-	SR = sensor_diff[1];
-	SL = sensor_diff[2];
-	FL = sensor_diff[3];
+	FR = sensor_diff[0]*0.01f;
+	SR = sensor_diff[1]*0.01f;
+	SL = sensor_diff[2]*0.01f;
+	FL = sensor_diff[3]*0.01f;
 }
 
 float update_wall_sensor()
 {
   g_left_wall_present = SL > LEFT_THRESHOLD;
   g_right_wall_present = SR > RIGHT_THRESHOLD;
-  g_front_wall_present = (FR > FRONT_THRESHOLD && FL > FRONT_THRESHOLD);
+  g_front_wall_present = (FR > FRONT_THRESHOLD || FL > FRONT_THRESHOLD);
 	
 	
-  float right_error = RIGHT_OK - SR;
-  float left_error = LEFT_OK - SL;
+  float right_error = SR - RIGHT_OK;
+  float left_error = SL - LEFT_OK ;
   if (g_left_wall_present && g_right_wall_present)
 	{
-    wall_error = left_error - right_error;
-  } 
+	  if(SL>LEFT_OK)
+	  {
+		  wall_error = -left_error;
+	  }
+	  else
+	  {
+		  wall_error = + right_error;
+	  }
+	}
+
 	else if (g_left_wall_present) 
 	{
-    wall_error = 2.0 * left_error;
-  } 
+    wall_error = -2.0 *  left_error;
+	}
+
 	else if (g_right_wall_present) 
 	{
-    wall_error = -2.0 * right_error;
-  }  else
+    wall_error = 2.0 * right_error;
+	}
+
+	else
   {
     wall_error = 0;
   }  // the side sensors are not reliable close to a wall ahead.
@@ -166,7 +177,7 @@ float update_wall_sensor()
   if (FR > FRONT_THRESHOLD && FL > FRONT_THRESHOLD ) 
 	{
     wall_error = 0;
-  }
+    }
 	return wall_error;
 }
 

@@ -142,7 +142,7 @@ void maze_search_run(void)
     LOG_INFO("SEARCH START");
 
     /* Di nua o toi giua cell (0,0) */
-    move_forward(HALF_CELL, SEARCH_SPD, 0);
+   // move_forward(HALF_CELL, SEARCH_SPD, 0);
 
     while (1) {
         /* 1. Flood fill ve goal */
@@ -160,7 +160,7 @@ void maze_search_run(void)
         }
 
         /* 4. Di thang 1 o */
-        move_forward(CELL_MM, SEARCH_SPD, 0);
+        move_forward(180, 600, 0);
         maze_step_forward();
 
         /* 5. Doc tuong o moi */
@@ -231,7 +231,7 @@ int main(void)
   debug_log_init();
 
   HAL_Delay(2000);
- // maze_search_run();
+  maze_search_run();
 	
   /* USER CODE END 2 */
 
@@ -242,8 +242,8 @@ int main(void)
   {
     /* USER CODE END WHILE */
 
-   // maze_print_map_tick();
-    move_forward(1200, 700, 0);
+   maze_print_map_tick();
+   // move_forward(1200, 700, 0);
     /* USER CODE BEGIN 3 */
 
   /* USER CODE END 3 */

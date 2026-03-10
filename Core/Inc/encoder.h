@@ -1,7 +1,7 @@
 #ifndef encoder_H
 #define encoder_H
 #include <stdint.h>
-#define MM_PER_CNT_ENCODER 0.08206f   //1 vòng 820 xung encoder , duong kinh banh 20mm
+#define MM_PER_CNT_ENCODER 0.08206f   //1 vï¿½ng 820 xung encoder , duong kinh banh 20mm
 
 void Encoder_Init();
 void Encoder_Reset();

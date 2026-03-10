@@ -20,7 +20,7 @@ void spin_right(void)
     g_steering_enabled = false;
     Reset_Forward(&forward, 0);
     Reset_Rotation(&rotation, 0);
-    Start(&rotation, -85, 300, 0, 700);
+    Start(&rotation, -85.775f, 300, 0, 350);
     while (!is_finished(&rotation));
     reset_motor_controller();
     Motor_Stop();
@@ -31,7 +31,7 @@ void spin_left(void)
     g_steering_enabled = false;
     Reset_Forward(&forward, 0);
     Reset_Rotation(&rotation, 0);
-    Start(&rotation, 85, 300, 0, 700);
+    Start(&rotation, 88, 300, 0, 350);
     while (!is_finished(&rotation));
     reset_motor_controller();
     Motor_Stop();
@@ -42,14 +42,14 @@ void spin_180(void)
     g_steering_enabled = false;
     Reset_Forward(&forward,0);
     Reset_Rotation(&rotation,0); 
-    Start(&rotation, -85, 300, 0, 700);
+    Start(&rotation, -85.5f, 300, 0, 350);
     while(!is_finished(&rotation));
     LOG_DATA("FR=%u,SR=%u,SL=%u,FL=%u", FR, SR, SL, FL);
     reset_motor_controller();
     Motor_Stop();
     Reset_Forward(&forward,0);
     Reset_Rotation(&rotation,0);
-    Start(&rotation, -85, 300, 0, 700);
+    Start(&rotation, -86.5f, 300, 0, 350);
     while(!is_finished(&rotation));
     LOG_DATA("FR=%u,SR=%u,SL=%u,FL=%u", FR, SR, SL, FL);
     reset_motor_controller();
@@ -62,18 +62,26 @@ void move_forward(float distance, float top_speed, float end_speed)
 {
     g_steering_enabled = true;
     Reset_Forward(&forward,0);
-	  Reset_Rotation(&rotation,0);                                   // Giu thang
-    Start(&forward, distance, top_speed, end_speed, 800);
-
-    while(!is_finished(&forward));  // CHO DEN KHI XONG
-    LOG_DATA("rot=%d", (int32_t)g_rot_output);
+	Reset_Rotation(&rotation,0);                                   // Giu thang
+    Start(&forward, distance, top_speed, end_speed, 580);
+    
+    while(!is_finished(&forward))
+    {
+        // Neu FR hoac FL > 12 thi ket thuc move_forward
+        if(FL > 25.5f && FR > 25.5f)
+        {
+            set_speed(&forward, 0);  // Giam toc do 0
+            break;  // Thoat khoi while loop
+        }
+    }
+    
+    //LOG_DATA("rot=%d", (int32_t)g_rot_output);
     // LOG_DATA("FR=%u,SR=%u,SL=%u,FL=%u", FR, SR, SL, FL);
    // LOG_STATE("LW=%d,FW=%d,RW=%d", g_left_wall_present, g_front_wall_present, g_right_wall_present);
-    if(end_speed == 0)
-    {
+
         Motor_Stop();
-    }
-		reset_motor_controller();
+
+	reset_motor_controller();
 }
 
 void turn_R_smooth(void)

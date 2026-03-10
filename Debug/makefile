@@ -60,8 +60,8 @@ all: main-build
 main-build: Micromouse.elf secondary-outputs
 
 # Tool invocations
-Micromouse.elf Micromouse.map: $(OBJS) $(USER_OBJS) D:\Micromouse-master\STM32F103C8TX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
-	arm-none-eabi-gcc -o "Micromouse.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m3 -T"D:\Micromouse-master\STM32F103C8TX_FLASH.ld" --specs=nosys.specs -Wl,-Map="Micromouse.map" -Wl,--gc-sections -static --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Micromouse.elf Micromouse.map: $(OBJS) $(USER_OBJS) D:\Tiny-Smart-Turle-V2-master\STM32F103C8TX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
+	arm-none-eabi-gcc -o "Micromouse.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m3 -T"D:\Tiny-Smart-Turle-V2-master\STM32F103C8TX_FLASH.ld" --specs=nosys.specs -Wl,-Map="Micromouse.map" -Wl,--gc-sections -static --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
 	@echo 'Finished building target: $@'
 	@echo ' '
 

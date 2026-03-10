@@ -2,5 +2,5 @@
 ../Core/Src/sensor.c:60:13:emitter_off	16	static
 ../Core/Src/sensor.c:81:14:sm_emitter_adc	8	static
 ../Core/Src/sensor.c:120:6:Get_Sensor_Value	16	static
-../Core/Src/sensor.c:141:7:update_wall_sensor	16	static
-../Core/Src/sensor.c:173:6:HAL_TIM_PeriodElapsedCallback	16	static
+../Core/Src/sensor.c:141:7:update_wall_sensor	24	static
+../Core/Src/sensor.c:184:6:HAL_TIM_PeriodElapsedCallback	16	static

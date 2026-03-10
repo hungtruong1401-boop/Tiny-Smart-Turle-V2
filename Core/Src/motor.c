@@ -5,7 +5,7 @@
 #include "encoder.h"
 #include "sensor.h"
 #include "gyro_6500.h"
-#define Kp_fwd 20.0f
+#define Kp_fwd 27.0f
 #define Ki_fwd 0
 #define Kd_fwd 0.00001f
 #define Kp_rot 150.0f
@@ -30,6 +30,7 @@ float v_rot;
 float left_output = 0;
 float right_output = 0;
 float g_rot_output = 0;
+float steering = 0;
 	
 void Motor_Init()
 {
@@ -90,6 +91,7 @@ void reset_motor_controller()
   s_rot_error = 0;
   s_old_fwd_error = 0;
   s_old_rot_error = 0;
+  steering = 0;
 }
 
 float position_controller() {
@@ -100,16 +102,17 @@ float position_controller() {
   return output;
 }
 
-#define STEERING_KP  0.05f
+#define STEERING_KP  20.25f
 
 float angle_controller(float error_wall_sensor) {
   s_rot_error += increment(&rotation) - Real_Ang_Increment();
-  float steering = error_wall_sensor * STEERING_KP;
-  float total_error = s_rot_error + steering;
-  float diff = total_error - s_old_rot_error;
-  s_old_rot_error = total_error;
-  float output = Kp_rot * total_error + Kd_rot * diff;
-  return output;
+  steering = error_wall_sensor * STEERING_KP;
+
+  float diff = s_rot_error - s_old_rot_error;
+  s_old_rot_error = s_rot_error;
+  float output = Kp_rot * s_rot_error + Kd_rot * diff;
+  float total_error = output + steering;
+  return total_error;
 }
 
 void update_motor_controllers(float steering_adjustment)
